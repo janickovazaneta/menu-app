@@ -1,0 +1,119 @@
+/* ===== Základ ===== */
+:root {
+    --pozadi: #faf7f2;
+    --karta: #ffffff;
+    --text: #2b2420;
+    --tlumeny: #6f645c;
+    --akcent: #a4442c;
+    --akcent-tmavy: #7f3220;
+    --linka: #e6ddd2;
+    --nebezpeci: #b3261e;
+    --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--pozadi);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+a { color: var(--akcent); }
+
+h1 { font-family: Georgia, "Times New Roman", serif; margin: 0 0 .25em; }
+
+.obal { width: 100%; max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+
+main.obal { flex: 1; padding-top: 32px; padding-bottom: 48px; }
+
+.podtitulek { color: var(--tlumeny); margin-top: 0; margin-bottom: 28px; }
+
+/* ===== Hlavička a patička ===== */
+.hlavicka { background: var(--text); color: #fff; }
+.hlavicka .obal {
+    display: flex; flex-wrap: wrap; gap: 12px;
+    align-items: center; justify-content: space-between;
+    padding-top: 14px; padding-bottom: 14px;
+}
+.logo { color: #fff; text-decoration: none; font-family: Georgia, serif; font-size: 1.3rem; }
+.logo small { font-family: system-ui, sans-serif; font-size: .75rem; opacity: .7; margin-left: 6px; text-transform: uppercase; letter-spacing: .05em; }
+.hlavicka nav { display: flex; flex-wrap: wrap; gap: 4px; }
+.hlavicka nav a { color: #fff; text-decoration: none; padding: 6px 12px; border-radius: 6px; opacity: .85; }
+.hlavicka nav a:hover, .hlavicka nav a.aktivni { background: rgba(255,255,255,.12); opacity: 1; }
+body.admin .hlavicka { background: #3a2f28; }
+
+.paticka { border-top: 1px solid var(--linka); color: var(--tlumeny); font-size: .9rem; padding: 20px 0; }
+
+/* ===== 1. stránka – kategorie ===== */
+.mrizka { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.karta {
+    display: block; background: var(--karta); border: 1px solid var(--linka);
+    border-radius: var(--radius); padding: 22px; text-decoration: none; color: inherit;
+    transition: transform .15s, box-shadow .15s, border-color .15s;
+}
+.karta:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.08); border-color: var(--akcent); }
+.karta h2 { margin: 0 0 6px; font-family: Georgia, serif; color: var(--akcent); }
+.karta p { margin: 0 0 12px; color: var(--tlumeny); }
+.pocet { font-size: .85rem; color: var(--tlumeny); }
+
+/* ===== 2. stránka – jídla ===== */
+.zalozky { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 24px; }
+.zalozky a { padding: 6px 14px; border: 1px solid var(--linka); border-radius: 999px; text-decoration: none; color: var(--text); background: var(--karta); }
+.zalozky a.aktivni, .zalozky a:hover { background: var(--akcent); border-color: var(--akcent); color: #fff; }
+
+.jidla { list-style: none; padding: 0; margin: 0; background: var(--karta); border: 1px solid var(--linka); border-radius: var(--radius); }
+.jidlo { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 18px 22px; }
+.jidlo + .jidlo { border-top: 1px dashed var(--linka); }
+.jidlo h3 { margin: 0 0 4px; font-size: 1.1rem; }
+.jidlo p { margin: 0; color: var(--tlumeny); }
+.cena { font-weight: 700; color: var(--akcent); white-space: nowrap; }
+
+/* ===== Formuláře ===== */
+.formular-box { max-width: 420px; margin: 0 auto; background: var(--karta); border: 1px solid var(--linka); border-radius: var(--radius); padding: 28px; }
+.formular-box.siroky { max-width: 600px; }
+.formular { display: flex; flex-direction: column; gap: 6px; margin: 16px 0; }
+.formular label { font-weight: 600; margin-top: 8px; }
+.formular input, .formular select, .formular textarea {
+    font: inherit; padding: 10px 12px; border: 1px solid var(--linka); border-radius: 6px; background: #fff; width: 100%;
+}
+.formular input:focus, .formular select:focus, .formular textarea:focus { outline: 2px solid var(--akcent); outline-offset: 1px; }
+.tlacitka { display: flex; gap: 8px; margin-top: 12px; }
+
+/* ===== Tlačítka ===== */
+.tlacitko {
+    display: inline-block; font: inherit; font-weight: 600; cursor: pointer;
+    background: var(--akcent); color: #fff; border: 0; border-radius: 6px;
+    padding: 10px 18px; text-decoration: none; text-align: center;
+}
+.tlacitko:hover { background: var(--akcent-tmavy); }
+.formular > .tlacitko { margin-top: 12px; }
+.tlacitko.sekundarni { background: transparent; color: var(--text); border: 1px solid var(--linka); }
+.tlacitko.sekundarni:hover { background: var(--pozadi); }
+.tlacitko.maly { padding: 5px 10px; font-size: .85rem; }
+.tlacitko.nebezpecne { background: var(--nebezpeci); }
+.tlacitko.nebezpecne:hover { background: #8c1d17; }
+
+/* ===== Administrace ===== */
+.radek-nadpis { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.tabulka-obal { overflow-x: auto; background: var(--karta); border: 1px solid var(--linka); border-radius: var(--radius); }
+.tabulka { width: 100%; border-collapse: collapse; }
+.tabulka th, .tabulka td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--linka); vertical-align: middle; }
+.tabulka thead th { background: var(--pozadi); font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; color: var(--tlumeny); }
+.tabulka tbody tr:last-child td { border-bottom: 0; }
+.tabulka tbody tr:hover { background: #fcfaf7; }
+.tabulka .cislo { text-align: right; white-space: nowrap; }
+.tabulka .popis { color: var(--tlumeny); }
+.akce { white-space: nowrap; }
+form.inline { display: inline; margin: 0; }
+
+/* ===== Mobil ===== */
+@media (max-width: 600px) {
+    .jidlo { flex-direction: column; gap: 4px; }
+    .tabulka .popis { display: none; }
+}
