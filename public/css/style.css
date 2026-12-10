@@ -1,119 +1,615 @@
-/* ===== Základ ===== */
-:root {
-    --pozadi: #faf7f2;
-    --karta: #ffffff;
-    --text: #2b2420;
-    --tlumeny: #6f645c;
-    --akcent: #a4442c;
-    --akcent-tmavy: #7f3220;
-    --linka: #e6ddd2;
-    --nebezpeci: #b3261e;
-    --radius: 10px;
+/* CSS reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-* { box-sizing: border-box; }
+
+:root {
+    color-scheme: dark;
+    --bg: #060e1a;            
+    --card-bg: #0e1f38;       
+    --text-main: #e8eef7;
+    --text-dim: #a3b4ca;      
+    --header-bg: #003b6f;     
+    --primary: #1f5c9e;       
+    --primary-dark: #174a82;  
+    --accent: #f2c94c;        
+    --sign: #000000;          
+    --danger: #b3261e;
+    --border: #1f3556;
+    --radius: 10px;
+    --transition: .3s;
+}
+
+/********
+Obecné
+*********/
 
 body {
-    margin: 0;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    background: var(--pozadi);
-    color: var(--text);
-    line-height: 1.5;
-    min-height: 100vh;
     display: flex;
     flex-direction: column;
+    min-height: 100vh;
+    background-color: var(--bg);
+    background-image:
+        radial-gradient(1px 1px at 30px 40px, rgba(255, 255, 255, 0.5), transparent),
+        radial-gradient(1px 1px at 120px 150px, rgba(255, 255, 255, 0.35), transparent),
+        radial-gradient(1.5px 1.5px at 200px 80px, rgba(255, 255, 255, 0.45), transparent),
+        radial-gradient(1px 1px at 260px 220px, rgba(255, 255, 255, 0.3), transparent),
+        radial-gradient(1.5px 1.5px at 80px 260px, rgba(242, 201, 76, 0.35), transparent),
+        radial-gradient(ellipse at top, #0d2547 0%, var(--bg) 60%);
+    background-size: 300px 300px, 300px 300px, 300px 300px, 300px 300px, 300px 300px, 100% 100%;
+    background-attachment: fixed;
+    color: var(--text-main);
+    font-family: 'Outfit', sans-serif;
+    line-height: 1.6;
+    font-size: 16px;
 }
 
-a { color: var(--akcent); }
-
-h1 { font-family: Georgia, "Times New Roman", serif; margin: 0 0 .25em; }
-
-.obal { width: 100%; max-width: 1000px; margin: 0 auto; padding: 0 16px; }
-
-main.obal { flex: 1; padding-top: 32px; padding-bottom: 48px; }
-
-.podtitulek { color: var(--tlumeny); margin-top: 0; margin-bottom: 28px; }
-
-/* ===== Hlavička a patička ===== */
-.hlavicka { background: var(--text); color: #fff; }
-.hlavicka .obal {
-    display: flex; flex-wrap: wrap; gap: 12px;
-    align-items: center; justify-content: space-between;
-    padding-top: 14px; padding-bottom: 14px;
+main {
+    flex-grow: 1;
+    width: 90%;
+    max-width: 1000px;
+    margin: 40px auto;
 }
-.logo { color: #fff; text-decoration: none; font-family: Georgia, serif; font-size: 1.3rem; }
-.logo small { font-family: system-ui, sans-serif; font-size: .75rem; opacity: .7; margin-left: 6px; text-transform: uppercase; letter-spacing: .05em; }
-.hlavicka nav { display: flex; flex-wrap: wrap; gap: 4px; }
-.hlavicka nav a { color: #fff; text-decoration: none; padding: 6px 12px; border-radius: 6px; opacity: .85; }
-.hlavicka nav a:hover, .hlavicka nav a.aktivni { background: rgba(255,255,255,.12); opacity: 1; }
-body.admin .hlavicka { background: #3a2f28; }
 
-.paticka { border-top: 1px solid var(--linka); color: var(--tlumeny); font-size: .9rem; padding: 20px 0; }
-
-/* ===== 1. stránka – kategorie ===== */
-.mrizka { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
-.karta {
-    display: block; background: var(--karta); border: 1px solid var(--linka);
-    border-radius: var(--radius); padding: 22px; text-decoration: none; color: inherit;
-    transition: transform .15s, box-shadow .15s, border-color .15s;
+h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
 }
-.karta:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.08); border-color: var(--akcent); }
-.karta h2 { margin: 0 0 6px; font-family: Georgia, serif; color: var(--akcent); }
-.karta p { margin: 0 0 12px; color: var(--tlumeny); }
-.pocet { font-size: .85rem; color: var(--tlumeny); }
 
-/* ===== 2. stránka – jídla ===== */
-.zalozky { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 24px; }
-.zalozky a { padding: 6px 14px; border: 1px solid var(--linka); border-radius: 999px; text-decoration: none; color: var(--text); background: var(--karta); }
-.zalozky a.aktivni, .zalozky a:hover { background: var(--akcent); border-color: var(--akcent); color: #fff; }
+/********
+Hlavička (header)
+*********/
 
-.jidla { list-style: none; padding: 0; margin: 0; background: var(--karta); border: 1px solid var(--linka); border-radius: var(--radius); }
-.jidlo { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 18px 22px; }
-.jidlo + .jidlo { border-top: 1px dashed var(--linka); }
-.jidlo h3 { margin: 0 0 4px; font-size: 1.1rem; }
-.jidlo p { margin: 0; color: var(--tlumeny); }
-.cena { font-weight: 700; color: var(--akcent); white-space: nowrap; }
-
-/* ===== Formuláře ===== */
-.formular-box { max-width: 420px; margin: 0 auto; background: var(--karta); border: 1px solid var(--linka); border-radius: var(--radius); padding: 28px; }
-.formular-box.siroky { max-width: 600px; }
-.formular { display: flex; flex-direction: column; gap: 6px; margin: 16px 0; }
-.formular label { font-weight: 600; margin-top: 8px; }
-.formular input, .formular select, .formular textarea {
-    font: inherit; padding: 10px 12px; border: 1px solid var(--linka); border-radius: 6px; background: #fff; width: 100%;
+header {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    background-color: var(--header-bg);
+    border-bottom: 6px solid var(--sign);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
 }
-.formular input:focus, .formular select:focus, .formular textarea:focus { outline: 2px solid var(--akcent); outline-offset: 1px; }
-.tlacitka { display: flex; gap: 8px; margin-top: 12px; }
 
-/* ===== Tlačítka ===== */
-.tlacitko {
-    display: inline-block; font: inherit; font-weight: 600; cursor: pointer;
-    background: var(--akcent); color: #fff; border: 0; border-radius: 6px;
-    padding: 10px 18px; text-decoration: none; text-align: center;
+header nav {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 90%;
+    max-width: 1000px;
+    padding: 16px 0;
 }
-.tlacitko:hover { background: var(--akcent-tmavy); }
-.formular > .tlacitko { margin-top: 12px; }
-.tlacitko.sekundarni { background: transparent; color: var(--text); border: 1px solid var(--linka); }
-.tlacitko.sekundarni:hover { background: var(--pozadi); }
-.tlacitko.maly { padding: 5px 10px; font-size: .85rem; }
-.tlacitko.nebezpecne { background: var(--nebezpeci); }
-.tlacitko.nebezpecne:hover { background: #8c1d17; }
 
-/* ===== Administrace ===== */
-.radek-nadpis { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-.tabulka-obal { overflow-x: auto; background: var(--karta); border: 1px solid var(--linka); border-radius: var(--radius); }
-.tabulka { width: 100%; border-collapse: collapse; }
-.tabulka th, .tabulka td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--linka); vertical-align: middle; }
-.tabulka thead th { background: var(--pozadi); font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; color: var(--tlumeny); }
-.tabulka tbody tr:last-child td { border-bottom: 0; }
-.tabulka tbody tr:hover { background: #fcfaf7; }
-.tabulka .cislo { text-align: right; white-space: nowrap; }
-.tabulka .popis { color: var(--tlumeny); }
-.akce { white-space: nowrap; }
-form.inline { display: inline; margin: 0; }
+.logo {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    column-gap: 12px;
+    background-color: var(--sign);
+    border: 2px solid #fff;
+    border-radius: 4px;
+    padding: 6px 18px;
+    color: #fff;
+    text-decoration: none;
+    transition: var(--transition);
+}
 
-/* ===== Mobil ===== */
-@media (max-width: 600px) {
-    .jidlo { flex-direction: column; gap: 4px; }
-    .tabulka .popis { display: none; }
+.logo:hover {
+    transform: scale(1.05);
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.logo-small {
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 4px;
+    color: var(--text-dim);
+}
+
+
+.lamp {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--accent);
+    box-shadow: 0 0 8px 2px rgba(242, 201, 76, 0.6);
+    transition: var(--transition);
+}
+
+.logo:hover .lamp {
+    box-shadow: 0 0 16px 6px rgba(242, 201, 76, 0.9);
+}
+
+.nav-links {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    column-gap: 20px;
+}
+
+.nav-links li {
+    list-style: none;
+}
+
+.nav-links a {
+    color: #ddd;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+
+.nav-user {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    column-gap: 6px;
+    color: var(--accent);
+    font-size: 0.9rem;
+}
+
+.btn-cta {
+    background-color: #fff;
+    color: var(--header-bg) !important;
+    font-weight: 600;
+    padding: 8px 20px;
+    border-radius: 50px;
+}
+
+.btn-cta:hover {
+    background-color: var(--accent);
+}
+
+/********
+Patička (footer)
+*********/
+
+footer {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    margin-top: 40px;
+    border-top: 1px solid var(--border);
+    background-color: rgba(0, 0, 0, 0.3);
+    color: var(--text-dim);
+    font-size: 0.85rem;
+}
+
+.footer-inner {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    width: 90%;
+    max-width: 1000px;
+    padding: 14px 0;
+}
+
+.footer-logo {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    column-gap: 8px;
+    color: var(--text-main);
+    font-weight: 600;
+}
+
+.footer-logo .lamp {
+    width: 8px;
+    height: 8px;
+}
+
+.footer-motto {
+    font-weight: 300;
+    font-style: italic;
+    color: var(--text-dim);
+}
+
+/********
+Úvodní stránka – úvodní text (hero)
+*********/
+
+.hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    row-gap: 14px;
+    max-width: 700px;
+    margin: 20px auto 60px;
+    text-align: center;
+}
+
+.hero-box {
+    margin-bottom: 6px;
+    transition: var(--transition);
+}
+
+.hero-box:hover {
+    transform: rotate(-4deg);
+}
+
+
+.box-lamp {
+    fill: var(--accent);
+    filter: drop-shadow(0 0 6px rgba(242, 201, 76, 0.9));
+}
+
+.hero-small {
+    color: var(--accent);
+    font-size: 0.9rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    line-height: 1.1;
+    margin-bottom: 0;
+}
+
+.hero-text {
+    color: var(--text-dim);
+    font-size: 1.1rem;
+}
+
+/********
+Nadpisy sekcí, odkazy zpět a prázdný výpis
+*********/
+
+.section-title {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.section-title h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.section-title p {
+    color: var(--text-dim);
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: var(--accent);
+}
+
+.back-bottom {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.empty {
+    text-align: center;
+}
+
+/********
+Lišta s kategoriemi (úvodní stránka, menu, administrace)
+*********/
+
+.category-nav {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+.category-nav a {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    column-gap: 8px;
+    padding: 8px 18px;
+    border: 2px solid var(--primary);
+    border-radius: 50px;
+    color: var(--text-main);
+    font-weight: 600;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.category-nav a:hover {
+    transform: scale(1.05);
+    border-color: var(--accent);
+}
+
+.cat-icon {
+    color: var(--accent);
+}
+
+.admin-nav {
+    justify-content: flex-start;
+    margin-bottom: 20px;
+}
+
+.category-nav a.active {
+    background-color: var(--primary);
+    border-color: var(--accent);
+    color: #fff;
+    box-shadow: 0 0 12px rgba(242, 201, 76, 0.35);
+}
+
+/********
+Menu – karty jídel
+*********/
+
+.dishes {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.dish {
+    display: flex;
+    flex-direction: column;
+    row-gap: 8px;
+    width: 300px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    transition: var(--transition);
+}
+
+.dish:hover {
+    border-color: var(--accent);
+    transform: scale(1.05) rotate(2deg);
+}
+
+.dish p {
+    flex-grow: 1;
+    color: var(--text-dim);
+}
+
+.price {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+}
+
+/********
+Formuláře
+*********/
+
+.form-box {
+    max-width: 500px;
+    margin: 0 auto;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 30px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    row-gap: 8px;
+    margin: 20px 0;
+}
+
+label {
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+input,
+select,
+textarea {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1rem;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background-color: #08162a;
+    color: var(--text-main);
+}
+
+/********
+Přihlášení – zobrazení hesla (ikona oka)
+*********/
+
+.password-box {
+    position: relative;
+}
+
+.password-box input {
+    width: 100%;
+    padding-right: 48px;
+}
+
+.toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    background: none;
+    border: none;
+    padding: 6px;
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.toggle-password:hover {
+    color: var(--accent);
+}
+
+.hidden {
+    display: none;
+}
+
+/********
+Tlačítka
+*********/
+
+.btn {
+    display: inline-block;
+    background-color: var(--primary);
+    color: #fff;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.6;
+    vertical-align: middle;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn:hover {
+    background-color: var(--primary-dark);
+}
+
+form .btn {
+    margin-top: 16px;
+}
+
+.btn-small {
+    font-size: 0.85rem;
+    padding: 5px 10px;
+}
+
+.btn-delete {
+    background-color: var(--danger);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--text-main);
+    border: 1px solid #3a5478;
+}
+
+.btn-secondary:hover {
+    background-color: var(--bg);
+}
+
+/********
+Administrace – tabulka jídel
+*********/
+
+.admin-title {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.table-box {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    background-color: var(--bg);
+    color: var(--text-dim);
+}
+
+.name-cell,
+.price-cell,
+.actions {
+    white-space: nowrap;
+}
+
+.inline-form {
+    display: inline;
+    margin: 0;
+}
+
+.inline-form .btn {
+    margin-top: 0;
+}
+
+/********
+Potvrzovací okno pro smazání
+*********/
+
+.modal {
+    max-width: 420px;
+    width: 90%;
+    margin: auto;
+    border: none;
+    border-radius: var(--radius);
+    padding: 28px;
+    background-color: var(--card-bg);
+    color: var(--text-main);
+    font-family: 'Outfit', sans-serif;
+}
+
+.modal::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal h2 {
+    margin-bottom: 10px;
+}
+
+.modal p {
+    color: var(--text-dim);
+}
+
+.modal strong {
+    color: var(--text-main);
+}
+
+.modal-buttons {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    column-gap: 10px;
+    margin-top: 24px;
+}
+
+/********
+Chybové hlášky
+*********/
+
+.error-message {
+    background-color: rgba(179, 38, 30, 0.2);
+    color: #ff8a80;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 16px 0;
 }

@@ -1,0 +1,34 @@
+<%- include('./partials/header') %>
+
+        <section class="section-title">
+            <h1>Menu</h1>
+        </section>
+
+        <nav class="category-nav" aria-label="Kategorie">
+            <% categories.forEach(oneCategory => { %>
+                <a href="/category/<%= oneCategory.id %>" class="<%= oneCategory.id === category.id ? 'active' : '' %>">
+                    <%- include('./partials/category-icon', { name: oneCategory.name }) %>
+                    <%= oneCategory.name %>
+                </a>
+            <% }) %>
+        </nav>
+
+        <% if (items.length > 0) { %>
+            <section class="dishes">
+                <% items.forEach(item => { %>
+                    <article class="dish">
+                        <h3><%= item.name %></h3>
+                        <p><%= item.description %></p>
+                        <span class="price"><%= Number(item.price) %>&nbsp;Kč</span>
+                    </article>
+                <% }) %>
+            </section>
+        <% } else { %>
+            <p class="empty">V této kategorii zatím nejsou žádná jídla.</p>
+        <% } %>
+
+        <p class="back-bottom">
+            <a href="/" class="back-link">&larr; Zpět na hlavní stranu</a>
+        </p>
+
+<%- include('./partials/footer') %>

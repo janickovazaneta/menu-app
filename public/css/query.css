@@ -1,0 +1,66 @@
+@media (max-width: 600px) {
+
+    /* hlavička – logo nad odkazy, odkazy se při nedostatku místa zalomí */
+    header nav {
+        flex-direction: column;
+        row-gap: 10px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 20px;
+    }
+
+    /* patička – motto se zalomí pod název */
+    .footer-logo {
+        flex-wrap: wrap;
+    }
+
+    /* úvodní text */
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+
+    /* menu – karty jídel přes celou šířku */
+    .dish {
+        width: 100%;
+    }
+
+    /* administrace */
+    .admin-title {
+        flex-direction: column;
+        align-items: flex-start;
+        row-gap: 10px;
+    }
+
+    th,
+    td {
+        padding: 10px 8px;
+    }
+
+    /* na úzkém displeji se může název jídla zalomit */
+    .name-cell {
+        white-space: normal;
+    }
+
+    /* tlačítka Upravit a Smazat pod sebou */
+    .actions .btn,
+    .actions .inline-form {
+        display: block;
+        text-align: center;
+    }
+
+    .actions .inline-form {
+        margin-top: 6px;
+    }
+
+    .actions .inline-form .btn {
+        width: 100%;
+    }
+
+    .hide-mobile {
+        display: none;
+    }
+
+}

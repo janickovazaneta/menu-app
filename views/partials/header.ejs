@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..700&display=swap" rel="stylesheet">
+    <title><%= title ? title + ' | ' : '' %>U Modré budky</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/query.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/" class="logo">
+                <span class="lamp"></span>
+                <span class="logo-text">
+                    <span class="logo-small">Restaurace</span>
+                    U Modré budky
+                </span>
+            </a>
+            <ul class="nav-links">
+                <% if (!locals.categoryPage) { %>
+                    <li><a href="/category/1">Menu</a></li>
+                <% } %>
+                <% if (user) { %>
+                    <li><a href="/admin">Administrace</a></li>
+                    <li class="nav-user" title="Přihlášen: <%= user.email %>">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="8" r="4"></circle>
+                            <path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path>
+                        </svg>
+                        <%= user.email.split('@')[0] %>
+                    </li>
+                    <li><a href="/logout" class="btn-cta">Odhlásit</a></li>
+                <% } else { %>
+                    <li><a href="/login" class="btn-cta">Přihlášení</a></li>
+                <% } %>
+            </ul>
+        </nav>
+    </header>
+
+    <main>

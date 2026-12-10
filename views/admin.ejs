@@ -1,0 +1,62 @@
+<%- include('./partials/header') %>
+
+        <section class="admin-title">
+            <h1>Správa jídel</h1>
+            <a href="/admin/add?category=<%= selectedCategory.id %>" class="btn">+ Přidat jídlo</a>
+        </section>
+
+        <nav class="category-nav admin-nav" aria-label="Kategorie">
+            <% categories.forEach(oneCategory => { %>
+                <a href="/admin?category=<%= oneCategory.id %>" class="<%= oneCategory.id === selectedCategory.id ? 'active' : '' %>">
+                    <%- include('./partials/category-icon', { name: oneCategory.name }) %>
+                    <%= oneCategory.name %>
+                </a>
+            <% }) %>
+        </nav>
+
+        <section class="table-box">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Název</th>
+                        <th class="hide-mobile">Popis</th>
+                        <th>Cena</th>
+                        <th>Akce</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% items.forEach(item => { %>
+                        <tr>
+                            <td class="name-cell"><%= item.name %></td>
+                            <td class="hide-mobile"><%= item.description %></td>
+                            <td class="price-cell"><%= Number(item.price) %>&nbsp;Kč</td>
+                            <td class="actions">
+                                <a href="/admin/<%= item.id %>/edit" class="btn btn-small">Upravit</a>
+                                <form method="POST" action="/admin/<%= item.id %>/delete" class="inline-form delete-form" data-name="<%= item.name %>">
+                                    <button type="submit" class="btn btn-small btn-delete">Smazat</button>
+                                </form>
+                            </td>
+                        </tr>
+                    <% }) %>
+
+                    <% if (items.length === 0) { %>
+                        <tr>
+                            <td colspan="4" class="empty">V této kategorii zatím nejsou žádná jídla.</td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </section>
+
+        <dialog class="modal" id="delete-modal">
+            <h2>Smazat jídlo?</h2>
+            <p>Opravdu chcete smazat jídlo <strong id="delete-name"></strong>? Tuto akci nelze vrátit.</p>
+            <div class="modal-buttons">
+                <button type="button" class="btn btn-secondary" id="delete-cancel">Zrušit</button>
+                <button type="button" class="btn btn-delete" id="delete-confirm">Smazat</button>
+            </div>
+        </dialog>
+
+        <script src="/js/admin.js" defer></script>
+
+<%- include('./partials/footer') %>

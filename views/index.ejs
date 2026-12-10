@@ -1,0 +1,52 @@
+<%- include('./partials/header') %>
+
+        <section class="hero">
+            <svg class="hero-box" width="56" height="94" viewBox="0 0 60 100" aria-hidden="true">
+                <rect class="box-lamp" x="26" y="0" width="8" height="8" rx="2"></rect>
+                <rect x="14" y="8" width="32" height="5" fill="#174a82"></rect>
+                <rect x="10" y="13" width="40" height="5" fill="#1f5c9e"></rect>
+                <rect x="10" y="18" width="40" height="7" fill="#000"></rect>
+                <rect x="16" y="21" width="28" height="1.5" fill="#fff" opacity="0.8"></rect>
+                <rect x="8" y="25" width="44" height="70" fill="#1f5c9e"></rect>
+                <rect x="29.5" y="27" width="1" height="66" fill="#174a82"></rect>
+                <rect x="12" y="29" width="7" height="6" fill="#cfe3f7"></rect>
+                <rect x="20" y="29" width="7" height="6" fill="#cfe3f7"></rect>
+                <rect x="33" y="29" width="7" height="6" fill="#cfe3f7"></rect>
+                <rect x="41" y="29" width="7" height="6" fill="#cfe3f7"></rect>
+                <g fill="none" stroke="#174a82" stroke-width="1.5">
+                    <rect x="12" y="40" width="15" height="14"></rect>
+                    <rect x="12" y="58" width="15" height="14"></rect>
+                    <rect x="12" y="76" width="15" height="14"></rect>
+                    <rect x="33" y="40" width="15" height="14"></rect>
+                    <rect x="33" y="58" width="15" height="14"></rect>
+                    <rect x="33" y="76" width="15" height="14"></rect>
+                </g>
+                <rect x="5" y="95" width="50" height="5" fill="#174a82"></rect>
+            </svg>
+            <p class="hero-small">Vítejte v restauraci</p>
+            <h1>U Modré budky</h1>
+            <p class="hero-text">
+                Malá modrá budka na rohu ulice - a uvnitř překvapivě velká restaurace.
+                Vaříme českou i italskou kuchyni z čerstvých surovin,
+                od domácích polévek až po dezerty, kvůli kterým se budete chtít vrátit.
+            </p>
+            <p class="hero-text">
+                Posaďte se, zastavte čas a vyberte si z naší nabídky.
+            </p>
+        </section>
+
+        <section class="section-title" id="menu">
+            <h2>Naše menu</h2>
+            <p>Vyberte si kategorii a podívejte se, co pro vás dnes máme.</p>
+        </section>
+
+        <nav class="category-nav" aria-label="Kategorie">
+            <% categories.forEach(category => { %>
+                <a href="/category/<%= category.id %>">
+                    <%- include('./partials/category-icon', { name: category.name }) %>
+                    <%= category.name %>
+                </a>
+            <% }) %>
+        </nav>
+
+<%- include('./partials/footer') %>
