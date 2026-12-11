@@ -12,6 +12,8 @@ Webová aplikace pro správu jídelního lístku restaurace. Návštěvník si p
 
 ## Příprava databáze (pgAdmin)
 
+Soubor `database.sql` s tabulkami a výchozími daty není součástí repozitáře (je v `.gitignore`), předává se zvlášť.
+
 1. Vytvoř databázi `menuapp` (Databases → Create → Database).
 2. Klikni na ni pravým tlačítkem → Query Tool.
 3. Vlož celý obsah souboru `database.sql` a spusť ho (Play).
@@ -27,7 +29,7 @@ Webová aplikace pro správu jídelního lístku restaurace. Návštěvník si p
 ## Přihlášení do administrace
 
 - e-mail: `admin@restaurace.cz`
-- heslo: `tajneheslo123`
+- heslo: k dispozici v database.sql
 
 ## Stránky
 
@@ -52,7 +54,7 @@ Neexistující stránka nebo chybné údaje zobrazí chybovou stránku:
 
 ```
 index.js            server, routy, připojení k databázi, middleware
-database.sql        tabulky a výchozí data
+database.sql        tabulky a výchozí data (nenahrává se na GitHub, předává se zvlášť)
 views/              EJS šablony
   partials/         hlavička, patička a ikonky kategorií (category-icon.ejs)
 public/css/         style.css (vzhled) a query.css (mobilní verze)
